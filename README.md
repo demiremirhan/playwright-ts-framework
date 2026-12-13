@@ -1,0 +1,24 @@
+# playwright-ts-framework
+
+Playwright + TypeScript port of a Selenium + Java test suite for saucedemo.com, with a measured
+comparison of both approaches and an experiment with Playwright Test Agents.
+
+> **Status:** work in progress — phase 0 (tooling baseline) complete.
+
+## Getting started
+
+npm ci
+npx playwright install chromium
+npm test
+
+## Scripts
+
+| Script           | Purpose                           |
+| ---------------- | --------------------------------- |
+| `npm test`       | Run the Playwright tests          |
+| `npm run check`  | Type check, lint and format check |
+| `npm run format` | Format all files with Prettier    |
+
+## Decisions
+
+Architecture decisions are recorded in [`docs/adr`](docs/adr).
