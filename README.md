@@ -7,9 +7,11 @@ comparison of both approaches and an experiment with Playwright Test Agents.
 
 ## Getting started
 
+```bash
 npm ci
 npx playwright install chromium
 npm test
+```
 
 ## Scripts
 
