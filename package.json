@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "typecheck": "tsc",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +19,7 @@
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-plugin-playwright": "^2.12.2",
+    "prettier": "3.10.2",
     "typescript": "~6.0.0",
     "typescript-eslint": "^8.75.0"
   }
