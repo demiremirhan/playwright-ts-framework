@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test as base } from '@playwright/test';
+import { ProductsApi } from '../api/ProductsApi';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { LoginPage } from '../pages/LoginPage';
@@ -16,6 +17,8 @@ type PageFixtures = {
   checkoutPage: CheckoutPage;
   /** Returns a fresh axe-core scanner for the current page, limited to WCAG_TAGS. */
   makeAxeBuilder: () => AxeBuilder;
+  /** DummyJSON products client on top of the built-in `request` fixture (no browser). */
+  productsApi: ProductsApi;
 };
 
 /** WCAG 2.0 + 2.1, Level A and AA (BFSG / EN 301 549 baseline). */
@@ -38,6 +41,9 @@ export const test = base.extend<PageFixtures>({
   },
   makeAxeBuilder: async ({ page }, use) => {
     await use(() => new AxeBuilder({ page }).withTags(WCAG_TAGS));
+  },
+  productsApi: async ({ request }, use) => {
+    await use(new ProductsApi(request));
   },
 });
 
