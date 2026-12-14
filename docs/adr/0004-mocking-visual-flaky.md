@@ -63,8 +63,10 @@ change how the static assets (scripts, images) arrive.
   Instead, every flaky result is **logged** in [`docs/flaky-tests.md`](../flaky-tests.md) with
   cause, fix and verification command, and fixed at the cause.
 - **Fixes wait for a condition, never for time.** `waitForTimeout()` is not used. If an action
-  needs a precondition the app does not expose, the action retries until the precondition holds
-  (`expect(...).toPass()`), as in F-001.
+  needs a precondition the app does not expose, the action is repeated until its effect is
+  visible (`pages/actions.ts` → `repeatUntil`, F-001 and F-002). Every repeat is recorded as an
+  `action-retried` annotation in the report, so the workaround cannot hide a real
+  "works only on the second try" bug.
 - **Detection:** before a phase is closed, the suite runs locally with `--repeat-each=5` in all
   browsers. This found F-001 (WebKit), which a single run would not have shown.
 - **Revisit when:** the suite runs against a controlled environment — then turn on
