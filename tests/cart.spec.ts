@@ -1,24 +1,22 @@
 import { test, expect } from '../fixtures/test';
-import { PASSWORD, USERS } from '../test-data/users';
+import { STANDARD_USER_STATE } from '../fixtures/auth';
 
 const BACKPACK = 'Sauce Labs Backpack';
 const BIKE_LIGHT = 'Sauce Labs Bike Light';
 
 test.describe('Shopping cart', () => {
-  test('add a single item and see the badge count', async ({ loginPage, productsPage }) => {
-    await loginPage.login(USERS.standard, PASSWORD);
+  test.use({ storageState: STANDARD_USER_STATE });
+
+  test('add a single item and see the badge count', async ({ productsPage }) => {
+    await productsPage.goto();
 
     await productsPage.addToCart(BACKPACK);
 
     await expect(productsPage.cartBadge).toHaveText('1');
   });
 
-  test('add multiple items and verify cart contents', async ({
-    loginPage,
-    productsPage,
-    cartPage,
-  }) => {
-    await loginPage.login(USERS.standard, PASSWORD);
+  test('add multiple items and verify cart contents', async ({ productsPage, cartPage }) => {
+    await productsPage.goto();
 
     await productsPage.addToCart(BACKPACK);
     await productsPage.addToCart(BIKE_LIGHT);
@@ -29,8 +27,8 @@ test.describe('Shopping cart', () => {
     await expect(cartPage.itemNames).toHaveText([BACKPACK, BIKE_LIGHT]);
   });
 
-  test('remove an item from the cart', async ({ loginPage, productsPage, cartPage }) => {
-    await loginPage.login(USERS.standard, PASSWORD);
+  test('remove an item from the cart', async ({ productsPage, cartPage }) => {
+    await productsPage.goto();
     await productsPage.addToCart(BACKPACK);
     await productsPage.addToCart(BIKE_LIGHT);
     await productsPage.openCart();
