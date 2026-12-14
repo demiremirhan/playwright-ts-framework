@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /**
  * Checkout flow: information (step one), overview (step two) and completion.
@@ -29,10 +29,22 @@ export class CheckoutPage {
   }
 
   async fillInformation(firstName: string, lastName: string, postalCode: string): Promise<void> {
-    await this.firstNameInput.fill(firstName);
-    await this.lastNameInput.fill(lastName);
-    await this.postalCodeInput.fill(postalCode);
+    await this.fillAndConfirm(this.firstNameInput, firstName);
+    await this.fillAndConfirm(this.lastNameInput, lastName);
+    await this.fillAndConfirm(this.postalCodeInput, postalCode);
     await this.continueButton.click();
+  }
+
+  /**
+   * Fills an input and retries until the value sticks. On WebKit the form can re-render right
+   * after it appears and drop a value that was typed too early (docs/flaky-tests.md, F-001).
+   * This guards the action's precondition; the business assertions stay in the specs.
+   */
+  private async fillAndConfirm(input: Locator, value: string): Promise<void> {
+    await expect(async () => {
+      await input.fill(value);
+      await expect(input).toHaveValue(value, { timeout: 1_000 });
+    }).toPass({ timeout: 10_000 });
   }
 
   async finish(): Promise<void> {
