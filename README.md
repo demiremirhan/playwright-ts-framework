@@ -3,7 +3,8 @@
 Playwright + TypeScript port of a Selenium + Java test suite for saucedemo.com, with a measured
 comparison of both approaches and an experiment with Playwright Test Agents.
 
-> **Status:** work in progress — phase 0 (tooling baseline) complete.
+> **Status:** work in progress — phase 1 (UI parity: 8 scenarios + 3 accessibility checks) complete.
+> Mapping to the Selenium suite: [`docs/selenium-playwright-mapping.md`](docs/selenium-playwright-mapping.md).
 
 ## Getting started
 
