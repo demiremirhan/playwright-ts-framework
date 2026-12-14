@@ -1,0 +1,13 @@
+diff --git a/src/pages/Login.jsx b/src/pages/Login.jsx
+index 457edf2..dd72142 100644
+--- a/src/pages/Login.jsx
++++ b/src/pages/Login.jsx
+@@ -122,7 +122,7 @@ function Login(props) {
+                   // but is there for backwards compatibility
+                   customClass="btn_action"
+                   testId="login-button"
+-                  value="Login"
++                  value="Sign in"
+                 />
+               </form>
+             </div>

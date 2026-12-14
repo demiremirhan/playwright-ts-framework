@@ -1,0 +1,13 @@
+diff --git a/src/utils/shopping-cart.js b/src/utils/shopping-cart.js
+index de3a2c7..f517c22 100644
+--- a/src/utils/shopping-cart.js
++++ b/src/utils/shopping-cart.js
+@@ -21,7 +21,7 @@ export class ShoppingCart {
+     /* istanbul ignore else */
+     if (itemIndex >= 0) {
+       // Remove this item from the array
+-      curContents.splice(itemIndex, 1);
++      curContents.splice(curContents.length - 1, 1);
+ 
+       // We modified our cart, so store it now
+       ShoppingCart.setCartContents(curContents);

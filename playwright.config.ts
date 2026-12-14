@@ -31,7 +31,8 @@ export default defineConfig({
         ['json', { outputFile: 'reports/results.json' }],
       ],
   use: {
-    baseURL: 'https://www.saucedemo.com',
+    /* BASE_URL points the suite at a local copy of the app (phase 5 experiment). */
+    baseURL: process.env.BASE_URL ?? 'https://www.saucedemo.com',
     testIdAttribute: 'data-test',
     trace: 'on-first-retry',
   },

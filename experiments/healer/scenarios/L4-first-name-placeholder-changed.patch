@@ -1,0 +1,13 @@
+diff --git a/src/pages/CheckOutStepOne.jsx b/src/pages/CheckOutStepOne.jsx
+index a77ccce..34d3433 100644
+--- a/src/pages/CheckOutStepOne.jsx
++++ b/src/pages/CheckOutStepOne.jsx
+@@ -79,7 +79,7 @@ const CheckOutStepOne = ({ history }) => {
+                   value={firstName}
+                   onChange={handleFirstNameChange}
+                   testId="firstName"
+-                  placeholder="First Name"
++                  placeholder="Given name"
+                   // Custom
+                   id="first-name"
+                   autoCorrect="off"

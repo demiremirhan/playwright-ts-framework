@@ -1,0 +1,13 @@
+diff --git a/src/components/CartButton.jsx b/src/components/CartButton.jsx
+index 581aa87..e462677 100644
+--- a/src/components/CartButton.jsx
++++ b/src/components/CartButton.jsx
+@@ -24,7 +24,7 @@ const CartButton = (props) => {
+   if (cartContents.length > 0) {
+     cartBadge = (
+       <span className="shopping_cart_badge" data-test="shopping-cart-badge">
+-        {cartContents.length}
++        {cartContents.length + 1}
+       </span>
+     );
+   }

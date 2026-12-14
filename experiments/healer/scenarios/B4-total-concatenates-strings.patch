@@ -1,0 +1,13 @@
+diff --git a/src/utils/orderCalculations.js b/src/utils/orderCalculations.js
+index ab87c4d..d888fa7 100644
+--- a/src/utils/orderCalculations.js
++++ b/src/utils/orderCalculations.js
+@@ -12,7 +12,7 @@ export function calculateOrderTotals(itemIds, { doublePrices = false } = {}) {
+   }
+ 
+   const orderTax = (orderTotal * 0.08).toFixed(2);
+-  const orderGrandTotal = (orderTotal + parseFloat(orderTax)).toFixed(2);
++  const orderGrandTotal = orderTotal + orderTax;
+ 
+   return { orderTotal, orderTax, orderGrandTotal };
+ }

@@ -1,0 +1,13 @@
+diff --git a/src/components/InventoryListItem.jsx b/src/components/InventoryListItem.jsx
+index c6e4efa..c024c1c 100644
+--- a/src/components/InventoryListItem.jsx
++++ b/src/components/InventoryListItem.jsx
+@@ -85,7 +85,7 @@ const InventoryListItem = (props) => {
+    */
+   /* istanbul ignore next */
+   const ButtonType = ({ id, item, itemInCart, missAlignButton }) => {
+-    const label = itemInCart ? "Remove" : "Add to cart";
++    const label = itemInCart ? "Remove" : "Add to basket";
+     const onClick = itemInCart ? () => removeFromCart(id) : () => addToCart(id);
+     const type = itemInCart ? BUTTON_TYPES.SECONDARY : BUTTON_TYPES.PRIMARY;
+     const testId = `${label}-${item}`.replace(/\s+/g, "-").toLowerCase();

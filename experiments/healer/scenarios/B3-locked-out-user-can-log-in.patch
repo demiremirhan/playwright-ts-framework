@@ -1,0 +1,19 @@
+diff --git a/src/pages/Login.jsx b/src/pages/Login.jsx
+index 457edf2..4a4db71 100644
+--- a/src/pages/Login.jsx
++++ b/src/pages/Login.jsx
+@@ -46,14 +46,6 @@ function Login(props) {
+       // Store the username in our cookies.
+       setCredentials(username, password);
+       // Catch our locked-out user and bail out
+-      if (isLockedOutUser()) {
+-        // Send an error with custom attributes to Backtrace
+-        BacktraceClient.instance.send(
+-          new Error("Locked out user tried to log in."),
+-          { username },
+-        );
+-        return setError("Sorry, this user has been locked out.");
+-      }
+ 
+       // Redirect!
+       history.push(ROUTES.INVENTORY);

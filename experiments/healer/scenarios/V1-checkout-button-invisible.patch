@@ -1,0 +1,12 @@
+diff --git a/src/pages/Cart.css b/src/pages/Cart.css
+index 7e30e4e..b4641d8 100644
+--- a/src/pages/Cart.css
++++ b/src/pages/Cart.css
+@@ -54,3 +54,7 @@
+     margin-bottom: 15px;
+   }
+ }
++
++.checkout_button {
++  visibility: hidden;
++}

@@ -1,0 +1,13 @@
+diff --git a/src/pages/CheckOutStepTwo.jsx b/src/pages/CheckOutStepTwo.jsx
+index 76dfd55..bf63328 100644
+--- a/src/pages/CheckOutStepTwo.jsx
++++ b/src/pages/CheckOutStepTwo.jsx
+@@ -126,7 +126,7 @@ const CheckOutStepTwo = ({ history, location }) => {
+                       orderDate: new Date().toISOString(),
+                     };
+                     clearCart();
+-                    history.push(ROUTES.CHECKOUT_COMPLETE, { state: { order } });
++                    void order;
+                   }}
+                   size={BUTTON_SIZES.MEDIUM}
+                   testId="finish"
