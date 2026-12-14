@@ -1,5 +1,6 @@
 import { test as base } from '@playwright/test';
 import { CartPage } from '../pages/CartPage';
+import { CheckoutPage } from '../pages/CheckoutPage';
 import { LoginPage } from '../pages/LoginPage';
 import { ProductsPage } from '../pages/ProductsPage';
 
@@ -10,6 +11,8 @@ type PageFixtures = {
   productsPage: ProductsPage;
   /** CartPage object only; no navigation (reached via the cart link). */
   cartPage: CartPage;
+  /** CheckoutPage object only; no navigation (reached via the cart). */
+  checkoutPage: CheckoutPage;
 };
 
 export const test = base.extend<PageFixtures>({
@@ -23,6 +26,9 @@ export const test = base.extend<PageFixtures>({
   },
   cartPage: async ({ page }, use) => {
     await use(new CartPage(page));
+  },
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
   },
 });
 

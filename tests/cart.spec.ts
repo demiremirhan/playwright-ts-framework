@@ -1,8 +1,8 @@
 import { test, expect } from '../fixtures/test';
 import { STANDARD_USER_STATE } from '../fixtures/auth';
+import { PRODUCTS } from '../test-data/products';
 
-const BACKPACK = 'Sauce Labs Backpack';
-const BIKE_LIGHT = 'Sauce Labs Bike Light';
+const { backpack: BACKPACK, bikeLight: BIKE_LIGHT } = PRODUCTS;
 
 test.describe('Shopping cart', () => {
   test.use({ storageState: STANDARD_USER_STATE });

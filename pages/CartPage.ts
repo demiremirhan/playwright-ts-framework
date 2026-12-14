@@ -12,6 +12,10 @@ export class CartPage {
     this.checkoutButton = page.getByRole('button', { name: 'Checkout' });
   }
 
+  async checkout(): Promise<void> {
+    await this.checkoutButton.click();
+  }
+
   /** @param productName visible product name, e.g. 'Sauce Labs Backpack' */
   async removeItem(productName: string): Promise<void> {
     await this.items
