@@ -20,6 +20,20 @@ module `ui-tests` (Java 21, Selenium 4.27, JUnit 5). Decisions behind the differ
 | A2  | `AccessibilityTests.productsPageHasNoCriticalViolations` | `a11y.spec.ts` › products page has no critical violations    | Same.                                                                                                                                                 |
 | A3  | `AccessibilityTests.cartPageHasNoCriticalViolations`     | `a11y.spec.ts` › cart page has no critical violations        | Same.                                                                                                                                                 |
 
+### API (module `api-tests`, REST Assured → Playwright `request`)
+
+| #   | Selenium suite (`ProductTests`)                | Playwright (`tests/api/products.spec.ts`)                       | Difference                                                      |
+| --- | ---------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
+| P1  | `getSingleProduct_returnsValidFields`          | GET /products/1 returns a product with valid fields             | Same checks.                                                    |
+| P2  | `getProduct_dataDriven` (3 rows, `@CsvSource`) | GET /products/{id} has category "…" (3 tests from a `for` loop) | Same data.                                                      |
+| P3  | `getNonExistentProduct_returns404`             | GET /products/999999 returns 404                                | Same; no `try/catch` needed (Playwright does not throw on 4xx). |
+| P4  | `pagination_respectsLimitAndSkip`              | GET /products?limit=5&skip=10 respects the paging parameters    | Same checks.                                                    |
+| P5  | `search_returnsMatchingProducts`               | GET /products/search?q=phone returns matching products          | Same checks.                                                    |
+
+Common contract (`SpecFactory.ok200()`: status 200, JSON, response time < 10 s) → `expectOkJson()`
+helper plus a 10 s request `timeout`. Rate-limit pause (`Thread.sleep(500)`) → API project runs
+in one worker (`fullyParallel: false`). Decisions: [ADR-0003](adr/0003-api-tests-and-ci.md).
+
 Not ported: `GridConnectionTest` (infrastructure smoke test for Selenium Grid, no Playwright equivalent needed).
 
 ## Building blocks
