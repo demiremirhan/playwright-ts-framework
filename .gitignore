@@ -8,3 +8,7 @@ node_modules/
 /playwright/.auth/
 .env
 /reports/
+
+# Visual baselines are Linux-only (ADR-0004); never commit local Windows/macOS screenshots
+/tests/**/*-snapshots/*-win32.png
+/tests/**/*-snapshots/*-darwin.png
