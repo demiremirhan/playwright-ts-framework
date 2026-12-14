@@ -1,17 +1,16 @@
 import { test, expect } from '../fixtures/test';
-
-const PASSWORD = 'secret_sauce';
+import { PASSWORD, USERS } from '../test-data/users';
 
 test.describe('Login', () => {
-  test('standard user can log in successfully', async ({ page, loginPage }) => {
-    await loginPage.login('standard_user', PASSWORD);
+  test('standard user can log in successfully', async ({ page, loginPage, productsPage }) => {
+    await loginPage.login(USERS.standard, PASSWORD);
 
     await expect(page).toHaveURL(/\/inventory\.html$/);
-    await expect(page.getByTestId('title')).toHaveText('Products');
+    await expect(productsPage.title).toHaveText('Products');
   });
 
   test('locked-out user sees an error message', async ({ loginPage }) => {
-    await loginPage.login('locked_out_user', PASSWORD);
+    await loginPage.login(USERS.lockedOut, PASSWORD);
 
     await expect(loginPage.errorMessage).toContainText('locked out');
   });
