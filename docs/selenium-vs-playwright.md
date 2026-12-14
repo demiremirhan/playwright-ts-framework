@@ -95,8 +95,8 @@ Failed runs out of 20 per scenario, no retries on either side.
    local Chromium. Viewports differ (1920×1080 vs 1280×720).
 5. **Stricter assertions** on the Playwright side (mapping rows 1, 5, 6, 7) can only add
    failures, not hide them.
-6. **Parallelism is not compared** here. Playwright runs files in parallel by default (about 3.6 s
-   for the full suite on this machine with 9 workers); the Selenium suite would need JUnit
+6. **Parallelism is not compared** here. Playwright runs files in parallel by default (3.6 s for
+   the 10 tests of phase 1 with 9 workers); the Selenium suite would need JUnit
    parallel execution and more Grid nodes for a fair comparison.
 
 ## How to reproduce
