@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "groups": {
+    "Page objects": {
+      "selenium": 174,
+      "playwright": 102,
+      "files": [
+        "selenium:ui-tests/src/test/java/io/github/demiremirhan/ui/pages/BasePage.java",
+        "selenium:ui-tests/src/test/java/io/github/demiremirhan/ui/pages/LoginPage.java",
+        "selenium:ui-tests/src/test/java/io/github/demiremirhan/ui/pages/ProductsPage.java",
+        "selenium:ui-tests/src/test/java/io/github/demiremirhan/ui/pages/CartPage.java",
+        "selenium:ui-tests/src/test/java/io/github/demiremirhan/ui/pages/CheckoutPage.java",
+        "pages/LoginPage.ts",
+        "pages/ProductsPage.ts",
+        "pages/CartPage.ts",
+        "pages/CheckoutPage.ts"
+      ]
+    },
+    "Tests": {
+      "selenium": 123,
+      "playwright": 78,
+      "files": [
+        "selenium:ui-tests/src/test/java/io/github/demiremirhan/ui/tests/LoginTests.java",
+        "selenium:ui-tests/src/test/java/io/github/demiremirhan/ui/tests/CartTests.java",
+        "selenium:ui-tests/src/test/java/io/github/demiremirhan/ui/tests/CheckoutTests.java",
+        "tests/login.spec.ts",
+        "tests/cart.spec.ts",
+        "tests/checkout.spec.ts"
+      ]
+    },
+    "Setup and infrastructure": {
+      "selenium": 112,
+      "playwright": 93,
+      "files": [
+        "selenium:ui-tests/src/test/java/io/github/demiremirhan/ui/tests/BaseTest.java",
+        "selenium:ui-tests/src/test/java/io/github/demiremirhan/ui/driver/DriverFactory.java",
+        "selenium:common/src/main/java/io/github/demiremirhan/common/config/ConfigProvider.java",
+        "selenium:common/src/main/java/io/github/demiremirhan/common/config/FrameworkConfig.java",
+        "fixtures/test.ts",
+        "fixtures/auth.ts",
+        "tests/auth.setup.ts",
+        "playwright.config.ts"
+      ]
+    },
+    "Test data": {
+      "selenium": 0,
+      "playwright": 11,
+      "files": ["test-data/users.ts", "test-data/products.ts"]
+    }
+  }
+}
