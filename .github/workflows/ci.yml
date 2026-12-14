@@ -29,7 +29,7 @@ jobs:
       - run: npm run check
 
   test:
-    name: Tests (Chromium + API, shard ${{ matrix.shard }}/2)
+    name: Tests (Chromium, visual, API; shard ${{ matrix.shard }}/2)
     needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -45,7 +45,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --project=chromium --project=api --shard=${{ matrix.shard }}/2
+      - run: npx playwright test --project=chromium --project=visual --project=api --shard=${{ matrix.shard }}/2
       - name: Upload blob report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

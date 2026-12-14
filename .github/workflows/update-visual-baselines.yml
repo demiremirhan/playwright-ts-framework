@@ -1,0 +1,35 @@
+name: Update visual baselines
+
+# Run manually after an intended UI change. Records new screenshots on the same Linux image
+# that CI uses and commits them to the branch the workflow was started on.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Only the @baseline test writes snapshots; the visual_user test must never become a baseline.
+      - run: npx playwright test --project=visual --grep @baseline --update-snapshots=all
+      - name: Commit changed baselines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual.spec.ts-snapshots
+          if git diff --cached --quiet; then
+            echo "Baselines unchanged."
+          else
+            git commit -m "test: update visual baselines"
+            git push
+          fi

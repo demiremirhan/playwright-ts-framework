@@ -2,15 +2,18 @@ import { defineConfig, devices } from '@playwright/test';
 
 const isCI = !!process.env.CI;
 
-/** Browser projects need the logged-in session from `setup`; API specs run without a browser. */
+/**
+ * Functional browser projects need the logged-in session from `setup`.
+ * API specs run without a browser; visual specs run in their own Linux-only project.
+ */
 const browserProject = {
   dependencies: ['setup'],
-  testIgnore: '**/api/**',
+  testIgnore: ['**/api/**', '**/visual.spec.ts'],
 };
 
 /**
  * See https://playwright.dev/docs/test-configuration.
- * Decisions: docs/adr/0001-tooling-baseline.md, 0002-ui-parity-architecture.md, 0003-api-and-ci.md
+ * Decisions: docs/adr/ (0001 tooling, 0002 UI architecture, 0003 API + CI, 0004 mocking/visual/flaky)
  */
 export default defineConfig({
   testDir: './tests',
@@ -39,6 +42,17 @@ export default defineConfig({
     /* Cross-browser projects run in a separate CI job (npm run test:cross-browser). */
     { name: 'firefox', use: { ...devices['Desktop Firefox'] }, ...browserProject },
     { name: 'webkit', use: { ...devices['Desktop Safari'] }, ...browserProject },
+    {
+      /*
+       * Screenshot comparison. Baselines exist for Linux only (CI / Docker), because font
+       * rendering differs between operating systems; not part of `npm test` on Windows.
+       */
+      name: 'visual',
+      testMatch: 'visual.spec.ts',
+      /* In file order: the baseline test runs before the test that compares against it. */
+      fullyParallel: false,
+      use: { ...devices['Desktop Chrome'] },
+    },
     {
       name: 'api',
       testDir: './tests/api',

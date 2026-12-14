@@ -5,7 +5,7 @@
   "scripts": {
     "test": "playwright test --project=chromium --project=api",
     "test:cross-browser": "playwright test --project=firefox --project=webkit",
-    "test:all": "playwright test",
+    "test:all": "playwright test --project=chromium --project=firefox --project=webkit --project=api",
     "typecheck": "tsc",
     "lint": "eslint .",
     "format": "prettier . --write",
