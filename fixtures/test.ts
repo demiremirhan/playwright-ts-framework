@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { test as base } from '@playwright/test';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
@@ -13,7 +14,12 @@ type PageFixtures = {
   cartPage: CartPage;
   /** CheckoutPage object only; no navigation (reached via the cart). */
   checkoutPage: CheckoutPage;
+  /** Returns a fresh axe-core scanner for the current page, limited to WCAG_TAGS. */
+  makeAxeBuilder: () => AxeBuilder;
 };
+
+/** WCAG 2.0 + 2.1, Level A and AA (BFSG / EN 301 549 baseline). */
+export const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 export const test = base.extend<PageFixtures>({
   loginPage: async ({ page }, use) => {
@@ -29,6 +35,9 @@ export const test = base.extend<PageFixtures>({
   },
   checkoutPage: async ({ page }, use) => {
     await use(new CheckoutPage(page));
+  },
+  makeAxeBuilder: async ({ page }, use) => {
+    await use(() => new AxeBuilder({ page }).withTags(WCAG_TAGS));
   },
 });
 
