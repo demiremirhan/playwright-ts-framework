@@ -8,7 +8,8 @@
  *   node experiments/healer/lab.mts record <scenario> <run>
  *                                                       save the healer's diff + result, restore the tests
  *   node experiments/healer/lab.mts discard             restore the tests without recording
- *   node experiments/healer/lab.mts batch [count]       run the next <count> pending runs headless
+ *   node experiments/healer/lab.mts batch [count] [ids] run the next <count> pending runs headless,
+ *                                                       optionally only these scenarios (e.g. B1 V1)
  *                                                       (apply, check, healer session, record)
  *   node experiments/healer/lab.mts summary             list all recorded runs
  */
@@ -180,9 +181,12 @@ function recordRun(id: string, runNo: number, session?: Session): boolean {
  * Next run without a recorded result: every scenario once (scenarios.md order), then every
  * scenario a second time, and so on — so a batch stopped by the usage limit leaves a balanced set.
  */
-function nextPending(): { id: string; runNo: number } | undefined {
+function nextPending(only: string[] = []): { id: string; runNo: number } | undefined {
+  const ids = Object.keys(SCENARIOS).filter(
+    (id) => only.length === 0 || only.some((o) => id.startsWith(`${o}-`) || id === o),
+  );
   for (let runNo = 1; runNo <= RUNS_PER_SCENARIO; runNo++) {
-    for (const id of Object.keys(SCENARIOS)) {
+    for (const id of ids) {
       if (!existsSync(join(RESULTS, id, `run-${runNo}.json`))) return { id, runNo };
     }
   }
@@ -341,7 +345,7 @@ function invalidReason(s: Session): string | undefined {
   return undefined;
 }
 
-const [command, id, runArg] = process.argv.slice(2);
+const [command, id, runArg, ...rest] = process.argv.slice(2);
 
 switch (command) {
   case 'setup': {
@@ -401,11 +405,12 @@ switch (command) {
   case 'batch': {
     const count = id === undefined ? RUNS_PER_SCENARIO * Object.keys(SCENARIOS).length : Number(id);
     if (!Number.isInteger(count) || count < 1) throw new Error('Count must be 1, 2, 3, ...');
+    const only = [runArg, ...rest].filter((x): x is string => Boolean(x));
     assertTestCodeClean();
     const app = (await appIsUp()) ? undefined : await startApp();
     try {
       for (let i = 1; i <= count; i++) {
-        const next = nextPending();
+        const next = nextPending(only);
         if (!next) {
           console.log('All runs are recorded. Next: node experiments/healer/lab.mts summary');
           break;

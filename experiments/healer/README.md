@@ -25,7 +25,8 @@ Runs are headless Claude Code sessions with a fixed prompt and a fixed permissio
 ([ADR-0006](../../docs/adr/0006-headless-healer-sessions.md)). From the repository root:
 
 ```bash
-node experiments/healer/lab.mts batch      # all pending runs; or: batch 1 for a single run
+node experiments/healer/lab.mts batch                 # all pending runs; or: batch 1 for a single run
+node experiments/healer/lab.mts batch 5 B1 B3 B4 B5 V1   # only these scenarios
 ```
 
 For each pending run — up to 10 scenarios × 3 runs; first every scenario once in the order of [scenarios.md](scenarios.md), then a second round, then a third —
@@ -53,6 +54,14 @@ node experiments/healer/lab.mts summary
 `apply`, `serve`, `check`, `record <scenario> <run>` and `discard` are still available to inspect
 one scenario by hand in an interactive `claude` session (set `BASE_URL=http://localhost:3000`).
 A manual run is not comparable with batch runs unless it uses the same permissions.
+
+### Scope actually run
+
+To keep the cost and time small, the experiment was run once per scenario on L1 (locator control)
+and the five bug scenarios with the most distinct masking routes: B1 (changed expected value),
+B3 (rewritten test intent), B4 (loosened assertion), B5 (skipped user step via `goto`) and V1
+(`force: true` on an invisible element). B2 masks the same way as B1; L2–L4 test the same
+behaviour as L1. Results are therefore n = 1 per scenario and are reported as exploratory.
 
 ## Classification
 
