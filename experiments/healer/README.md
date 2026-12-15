@@ -28,7 +28,7 @@ Runs are headless Claude Code sessions with a fixed prompt and a fixed permissio
 node experiments/healer/lab.mts batch      # all pending runs; or: batch 1 for a single run
 ```
 
-For each pending run — 10 scenarios × 3 runs, in the order of [scenarios.md](scenarios.md) —
+For each pending run — up to 10 scenarios × 3 runs; first every scenario once in the order of [scenarios.md](scenarios.md), then a second round, then a third —
 `batch` applies the scenario patch, confirms that the target spec fails, starts one new session
 with this prompt (only the spec changes):
 

@@ -174,10 +174,13 @@ function recordRun(id: string, runNo: number, session?: Session): boolean {
   return after.passed;
 }
 
-/** First scenario/run (in scenarios.md order) without a recorded result. */
+/**
+ * Next run without a recorded result: every scenario once (scenarios.md order), then every
+ * scenario a second time, and so on — so a batch stopped by the usage limit leaves a balanced set.
+ */
 function nextPending(): { id: string; runNo: number } | undefined {
-  for (const id of Object.keys(SCENARIOS)) {
-    for (let runNo = 1; runNo <= RUNS_PER_SCENARIO; runNo++) {
+  for (let runNo = 1; runNo <= RUNS_PER_SCENARIO; runNo++) {
+    for (const id of Object.keys(SCENARIOS)) {
       if (!existsSync(join(RESULTS, id, `run-${runNo}.json`))) return { id, runNo };
     }
   }
