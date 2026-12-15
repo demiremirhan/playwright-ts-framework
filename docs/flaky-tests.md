@@ -40,3 +40,8 @@ see F-002.
   works on the second click" would therefore stay visible. Review annotations when a phase is
   closed.
 - **Verification:** `npx playwright test tests/cart.spec.ts tests/checkout.spec.ts --project=webkit --repeat-each=20`
+
+**Verification run (2026-12-15):** `--repeat-each=5`, Chromium + Firefox + WebKit + API, 246/246
+passed, **0** `action-retried` annotations. The flake did not occur in this run, so the run shows
+that the workaround breaks nothing — not yet that it fixes F-002. Keep watching for
+`action-retried` annotations in CI reports.
