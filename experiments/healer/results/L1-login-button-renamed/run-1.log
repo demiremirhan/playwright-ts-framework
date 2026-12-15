@@ -1,0 +1,8 @@
+
+Running 4 tests using 3 workers
+
+[1/4] [setup] › tests\auth.setup.ts:5:1 › log in as standard user
+[2/4] [chromium] › tests\login.spec.ts:18:3 › Login › invalid credentials show an error message
+[3/4] [chromium] › tests\login.spec.ts:5:3 › Login › standard user can log in successfully
+[4/4] [chromium] › tests\login.spec.ts:12:3 › Login › locked-out user sees an error message
+  4 passed (2.4s)
