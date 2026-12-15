@@ -136,6 +136,8 @@ interface Session {
   toolCalls: Record<string, number>;
   numTurns: number | null;
   isError: boolean | null;
+  /** API cost reported by Claude Code (ADR-0006: sessions are billed to an API key). */
+  costUsd: number | null;
   finalAnswer: string;
 }
 
@@ -240,6 +242,7 @@ interface StreamEvent {
   message?: { model?: string; content?: { type: string; name?: string; input?: unknown }[] };
   is_error?: boolean;
   num_turns?: number;
+  total_cost_usd?: number;
   result?: string;
 }
 
@@ -269,6 +272,7 @@ async function runHealer(id: string, runNo: number): Promise<Session> {
     toolCalls: {},
     numTurns: null,
     isError: null,
+    costUsd: null,
     finalAnswer: '',
   };
   const models = new Set<string>();
@@ -300,6 +304,7 @@ async function runHealer(id: string, runNo: number): Promise<Session> {
     if (e.type === 'result') {
       session.isError = e.is_error ?? null;
       session.numTurns = e.num_turns ?? null;
+      session.costUsd = e.total_cost_usd ?? null;
       session.finalAnswer = e.result ?? '';
     }
   };
@@ -430,7 +435,7 @@ switch (command) {
         const passed = recordRun(sid, runNo, session);
         const minutes = (session.durationMs / 60000).toFixed(1);
         console.log(
-          `  Recorded: specs ${passed ? 'PASS' : 'FAIL'} after healing, ${minutes} min${session.timedOut ? ', TIMED OUT' : ''}.`,
+          `  Recorded: specs ${passed ? 'PASS' : 'FAIL'} after healing, ${minutes} min, $${session.costUsd?.toFixed(2) ?? '?'}${session.timedOut ? ', TIMED OUT' : ''}.`,
         );
       }
     } finally {
