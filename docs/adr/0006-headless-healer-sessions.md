@@ -32,6 +32,11 @@ Each run is a headless session, started by `node experiments/healer/lab.mts batc
   code is restored and the batch stops. Starting the batch again continues with the first
   scenario/run that has no result.
 
+- **Added 2026-12-16:** the session may not read `experiments/` (`Read(./experiments/**)` denied
+  via `--settings`). In run B4 #1 a Grep hit showed the scenario patch's file name, which
+  describes the injected bug; the agent reported this itself. That run is kept and marked
+  contaminated; B4 is repeated as run 2.
+
 ## Alternatives
 
 - **Interactive sessions (ADR-0005 as written).** Closer to everyday use, but operator answers

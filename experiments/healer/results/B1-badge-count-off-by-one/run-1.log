@@ -1,0 +1,9 @@
+
+Running 4 tests using 3 workers
+
+[1/4] [setup] › tests\auth.setup.ts:5:1 › log in as standard user
+[2/4] [chromium] › tests\cart.spec.ts:34:3 › Shopping cart › remove an item from the cart
+[3/4] [chromium] › tests\cart.spec.ts:10:3 › Shopping cart › add a single item and see the badge count
+[4/4] [chromium] › tests\cart.spec.ts:20:3 › Shopping cart › add multiple items and verify cart contents
+  2 skipped
+  2 passed (3.0s)

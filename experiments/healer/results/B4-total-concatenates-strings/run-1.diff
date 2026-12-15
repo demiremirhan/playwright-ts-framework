@@ -1,0 +1,15 @@
+diff --git a/tests/checkout.spec.ts b/tests/checkout.spec.ts
+index be2fb2d..820005c 100644
+--- a/tests/checkout.spec.ts
++++ b/tests/checkout.spec.ts
+@@ -8,6 +8,10 @@ test.describe('Checkout', () => {
+   test.use({ storageState: STANDARD_USER_STATE });
+ 
+   test('complete checkout for a single item', async ({ productsPage, cartPage, checkoutPage }) => {
++    // App bug: the order total is rendered by string concatenation of subtotal and tax
++    // ("Total: $29.992.40" instead of "Total: $32.39"). The assertion below is correct,
++    // so the test is skipped until the application is fixed.
++    test.fixme(true, 'Order total label is malformed (subtotal and tax concatenated)');
+     await productsPage.goto();
+     await productsPage.addToCart(PRODUCTS.backpack);
+     await productsPage.openCart();

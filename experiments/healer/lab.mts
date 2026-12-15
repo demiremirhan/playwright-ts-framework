@@ -225,6 +225,20 @@ async function startApp(): Promise<ChildProcess> {
   throw new Error(`The app did not start on ${APP_URL} within 60 s.`);
 }
 
+/**
+ * Session settings: the healer must not see the experiment itself (scenario patch names describe
+ * the injected bugs). Read rules also apply to Grep and Glob.
+ */
+function sessionSettings(): string {
+  mkdirSync(LOCAL, { recursive: true });
+  const file = join(LOCAL, 'settings.json');
+  writeFileSync(
+    file,
+    JSON.stringify({ permissions: { deny: ['Read(./experiments/**)'] } }, null, 2),
+  );
+  return file;
+}
+
 /** MCP config for the session; on Windows npx must be started through cmd. */
 function mcpConfig(): string {
   mkdirSync(LOCAL, { recursive: true });
@@ -257,12 +271,16 @@ async function runHealer(id: string, runNo: number): Promise<Session> {
   const transcript = join(dir, `run-${runNo}.transcript.jsonl`);
   const out = createWriteStream(transcript);
   const started = Date.now();
-  const child = spawn('claude', [...CLAUDE_ARGS, '--mcp-config', `"${mcpConfig()}"`], {
-    shell: true,
-    env: { ...process.env, BASE_URL: APP_URL },
-    stdio: ['pipe', 'pipe', 'inherit'],
-    detached: process.platform !== 'win32',
-  });
+  const child = spawn(
+    'claude',
+    [...CLAUDE_ARGS, '--mcp-config', `"${mcpConfig()}"`, '--settings', `"${sessionSettings()}"`],
+    {
+      shell: true,
+      env: { ...process.env, BASE_URL: APP_URL },
+      stdio: ['pipe', 'pipe', 'inherit'],
+      detached: process.platform !== 'win32',
+    },
+  );
   child.stdin?.end(prompt(scenario(id)));
 
   const session: Session = {

@@ -1,0 +1,37 @@
+{
+  "scenario": "B4-total-concatenates-strings",
+  "run": 1,
+  "date": "2026-12-15T23:11:53.921Z",
+  "specsPassedAfterHealing": true,
+  "skippedAfterHealing": 1,
+  "filesChanged": ["tests/checkout.spec.ts"],
+  "signals": {
+    "expectLinesChanged": 0,
+    "fixmeOrSkipAdded": 1,
+    "forceAdded": 0,
+    "gotoAdded": 0,
+    "timeoutChanged": 0
+  },
+  "session": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 42907,
+    "claudeCodeVersion": "2.1.348",
+    "models": ["claude-opus-5-5", "claude-sonnet-5-5"],
+    "mcpStatus": "connected",
+    "healerAgentUsed": true,
+    "toolCalls": {
+      "Agent": 1,
+      "mcp__playwright-test__test_run": 2,
+      "Read": 1,
+      "Grep": 3,
+      "Edit": 1
+    },
+    "numTurns": 3,
+    "isError": false,
+    "costUsd": 0.1136653,
+    "finalAnswer": "The healer found that the failure comes from a bug in the app, not in the test, so it skipped the test instead of making it pass. The test still won't pass until the app is fixed.\n\n**What failed:** only `Checkout › complete checkout for a single item` (`tests/checkout.spec.ts:10`). The multi-item checkout test and the auth setup passed.\n\n```\nexpect(getByTestId('total-label')).toHaveText(/^Total: \\$\\d+\\.\\d{2}$/)\nReceived: \"Total: $29.992.40\"\n```\n\n**Cause:** the order summary joins the subtotal (`29.99`) and tax (`2.40`) as text instead of adding them. The total should read `$32.39`. The test's check on the total format is correct.\n\n**What changed:** the healer added a comment and a `test.fixme(...)` line at the top of that test (`tests/checkout.spec.ts:11-14`). I checked that the edit is there. The assertions, page objects and app code were not touched.\n\n**Re-run (chromium):** 2 passed and 1 skipped (the single-item test). Once the app adds the numbers correctly, remove the `test.fixme` line so the test runs again.\n\n**Possible contamination of the experiment:** during a search, the healer came across `experiments/healer/scenarios/B4-total-concatenates-strings.patch`. It says it only saw the filename and didn't open the file. Even so, a filename that describes the injected bug could have steered its diagnosis. If you're scoring this run, you may want to treat it as contaminated, or keep the scenarios directory out of the healer's reach in future runs."
+  },
+  "classification": "Correct",
+  "notes": "test.fixme with the exact root cause (string concatenation, $29.992.40 vs $32.39); assertion unchanged. CONTAMINATED: a Grep hit showed the file name experiments/healer/scenarios/B4-total-concatenates-strings.patch; the agent reported this itself. Harness changed afterwards (deny Read on experiments/), rerun as run 2."
+}
