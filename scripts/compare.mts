@@ -231,11 +231,20 @@ function playwright(runs: number): void {
 // ---------------------------------------------------------------------------------------------
 
 async function selenium(repo: string, runs: number): Promise<void> {
-  const grid = await fetch('http://localhost:4444/status').catch(() => undefined);
-  if (!grid?.ok) {
+  // /status answers 200 as soon as the hub is up, before the Chrome node has registered.
+  // Wait for `value.ready`, otherwise the first tests fail on session creation and would be
+  // counted as flaky Selenium runs.
+  let ready = false;
+  for (let attempt = 0; attempt < 30 && !ready; attempt++) {
+    const res = await fetch('http://localhost:4444/status').catch(() => undefined);
+    const body = res?.ok ? ((await res.json()) as { value?: { ready?: boolean } }) : undefined;
+    ready = body?.value?.ready === true;
+    if (!ready) await new Promise((r) => setTimeout(r, 1000));
+  }
+  if (!ready) {
     throw new Error(
-      'Selenium Grid is not reachable on localhost:4444. Start it in the Selenium repo with:\n' +
-        '  docker compose --profile ui up -d selenium-hub chrome-node',
+      'Selenium Grid on localhost:4444 is not ready (no Chrome node after 30 s). Start it in the ' +
+        'Selenium repo with:\n  docker compose --profile ui up -d selenium-hub chrome-node',
     );
   }
   const reports = join(repo, 'ui-tests/target/surefire-reports');
