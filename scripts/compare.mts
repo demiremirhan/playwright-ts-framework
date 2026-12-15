@@ -59,6 +59,8 @@ interface Sample {
   run: number;
   durationMs: number;
   passed: boolean;
+  /** Playwright only: attempts beyond the first in `repeatUntil` (`action-retried` annotations). */
+  retries?: number;
 }
 
 interface RunFile {
@@ -164,7 +166,7 @@ function loc(seleniumRepo: string): void {
 interface PwResult {
   status: string;
   duration: number;
-  repeatEachIndex?: number;
+  annotations?: { type: string; description?: string }[];
 }
 interface PwSuite {
   specs?: { title: string; tests: { projectName: string; results: PwResult[] }[] }[];
@@ -174,28 +176,29 @@ interface PwSuite {
 function playwright(runs: number): void {
   const rawFile = join(DATA_DIR, 'playwright-raw.json');
   const start = performance.now();
-  const proc = spawnSync(
-    'npx',
-    [
-      'playwright',
-      'test',
-      ...PW_SPECS,
-      '--project=chromium',
-      '--workers=1',
-      `--repeat-each=${runs}`,
-      '--reporter=json',
-    ],
-    {
-      shell: true,
-      stdio: ['ignore', 'ignore', 'inherit'],
-      env: { ...process.env, PLAYWRIGHT_JSON_OUTPUT_FILE: rawFile },
-    },
-  );
+  // One command string: on Windows `npx` is a .cmd file and needs a shell, and Node 24
+  // deprecates passing an argument array together with `shell: true` (DEP0190).
+  const command = [
+    'npx playwright test',
+    ...PW_SPECS,
+    '--project=chromium',
+    '--workers=1',
+    `--repeat-each=${runs}`,
+    '--reporter=json',
+  ].join(' ');
+  const proc = spawnSync(command, {
+    shell: true,
+    stdio: ['ignore', 'ignore', 'inherit'],
+    env: { ...process.env, PLAYWRIGHT_JSON_OUTPUT_FILE: rawFile },
+  });
   const wall = performance.now() - start;
   if (!existsSync(rawFile)) throw new Error(`Playwright produced no report (exit ${proc.status})`);
 
   const report = JSON.parse(readFileSync(rawFile, 'utf8')) as { suites: PwSuite[] };
   const samples: Sample[] = [];
+  // The JSON report carries no repeat index; `run` is the order in which a scenario's
+  // results appear in the report.
+  const seen = new Map<string, number>();
   const walk = (suite: PwSuite): void => {
     for (const spec of suite.specs ?? []) {
       const scenario = SCENARIOS.find((s) => s.playwright === spec.title);
@@ -203,11 +206,18 @@ function playwright(runs: number): void {
       for (const t of spec.tests) {
         if (t.projectName !== 'chromium') continue;
         for (const r of t.results) {
+          const run = seen.get(scenario.selenium) ?? 0;
+          seen.set(scenario.selenium, run + 1);
+          const retried = (r.annotations ?? []).filter((a) => a.type === 'action-retried');
           samples.push({
             scenario: scenario.selenium,
-            run: r.repeatEachIndex ?? 0,
+            run,
             durationMs: r.duration,
             passed: r.status === 'passed',
+            retries: retried.reduce(
+              (sum, a) => sum + Number(/(\d+) attempts/.exec(a.description ?? '')?.[1] ?? 1) - 1,
+              0,
+            ),
           });
         }
       }
@@ -255,16 +265,7 @@ async function selenium(repo: string, runs: number): Promise<void> {
     rmSync(reports, { recursive: true, force: true });
     const start = performance.now();
     spawnSync(
-      'mvn',
-      [
-        '-q',
-        '-pl',
-        'ui-tests',
-        '-am',
-        'test',
-        `-Dtest=${SE_TEST_FILTER}`,
-        '-Dsurefire.failIfNoSpecifiedTests=false',
-      ],
+      `mvn -q -pl ui-tests -am test -Dtest=${SE_TEST_FILTER} -Dsurefire.failIfNoSpecifiedTests=false`,
       { cwd: repo, shell: true, stdio: ['ignore', 'ignore', 'inherit'] },
     );
     invocationsMs.push(Math.round(performance.now() - start));
@@ -321,6 +322,7 @@ function report(): void {
         90,
       ),
       failed: s.filter((x) => !x.passed).length,
+      max: Math.max(...s.map((x) => x.durationMs)),
       n: s.length,
     };
   };
@@ -355,6 +357,27 @@ function report(): void {
   console.log(
     `Playwright: ${pw.runs} runs on ${pw.date}; one invocation with --repeat-each, ${pw.invocationsMs[0]} ms in total.`,
   );
+  const retried = pw.samples.filter((x) => (x.retries ?? 0) > 0);
+  if (pw.samples.every((x) => x.retries === undefined)) {
+    console.log('Playwright repeatUntil retries: not recorded in this data file (older script).');
+  } else
+    console.log(
+      `Playwright repeatUntil retries: ${retried.length} of ${pw.samples.length} samples` +
+        retried
+          .map((x) => `\n  ${x.scenario} run ${x.run}: ${x.retries} retry, ${x.durationMs} ms`)
+          .join(''),
+    );
+  for (const [name, file] of [
+    ['Selenium', se],
+    ['Playwright', pw],
+  ] as const) {
+    for (const { selenium: id } of SCENARIOS) {
+      const st = stats(file, id);
+      if (st.max > 3 * st.median) {
+        console.log(`Outlier (${name}): ${id} max ${st.max} ms vs median ${st.median} ms`);
+      }
+    }
+  }
   writeFileSync(
     join(DATA_DIR, 'summary.json'),
     JSON.stringify(
