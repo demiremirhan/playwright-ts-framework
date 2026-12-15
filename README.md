@@ -99,6 +99,7 @@ A pre-commit hook (husky + lint-staged) runs ESLint, Prettier and `tsc` on every
 | [ADR-0003](docs/adr/0003-api-tests-and-ci.md)                        | API tests, CI pipeline                           |
 | [ADR-0004](docs/adr/0004-mocking-visual-flaky.md)                    | Network mocking, visual regression, flaky policy |
 | [ADR-0005](docs/adr/0005-healer-experiment.md)                       | Healer experiment design                         |
+| [ADR-0006](docs/adr/0006-headless-healer-sessions.md)                | Headless healer sessions, fixed permissions      |
 | [Selenium ↔ Playwright mapping](docs/selenium-playwright-mapping.md) | Every test and building block side by side       |
 | [Selenium vs Playwright](docs/selenium-vs-playwright.md)             | Lines of code, setup, run time, failure rate     |
 | [Flaky tests](docs/flaky-tests.md)                                   | Every flaky result, cause and fix                |

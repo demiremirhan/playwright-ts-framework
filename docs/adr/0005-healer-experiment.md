@@ -1,6 +1,6 @@
 # ADR-0005: Design of the healer experiment
 
-- **Status:** Accepted
+- **Status:** Accepted (decision 3 amended by [ADR-0006](0006-headless-healer-sessions.md))
 - **Date:** 2026-12-14
 
 ## Context

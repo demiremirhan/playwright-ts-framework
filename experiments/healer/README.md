@@ -16,50 +16,43 @@ node experiments/healer/lab.mts setup          # clones the app to ../healer-lab
 claude --version                               # note the version in results/environment.md
 ```
 
-The agent definitions in `.claude/agents/` and the MCP server in `.mcp.json` were generated with
+The agent definitions in `.claude/agents/` were generated with
 `npx playwright init-agents --loop=claude` (Playwright 1.66.0) and are committed verbatim.
-On native Windows, if Claude Code reports that the `playwright-test` MCP server failed to start,
-change its command in `.mcp.json` to `"command": "cmd", "args": ["/c", "npx", "playwright", "run-test-mcp-server"]`
-locally (do not commit).
 
-## One run
+## Running the experiment
 
-Two terminals, both in the repository root. PowerShell shown; in bash use `export BASE_URL=...`.
+Runs are headless Claude Code sessions with a fixed prompt and a fixed permission policy
+([ADR-0006](../../docs/adr/0006-headless-healer-sessions.md)). From the repository root:
 
-```powershell
-# Terminal 1 — the app (leave running for all runs)
-node experiments/healer/lab.mts serve
-
-# Terminal 2 — the run
-node experiments/healer/lab.mts apply B1-badge-count-off-by-one
-node experiments/healer/lab.mts check B1-badge-count-off-by-one   # must say READY
-
-$env:BASE_URL = "http://localhost:3000"
-claude
+```bash
+node experiments/healer/lab.mts batch      # all pending runs; or: batch 1 for a single run
 ```
 
-In Claude Code, send exactly this prompt (same wording every run; replace the spec):
+For each pending run — 10 scenarios × 3 runs, in the order of [scenarios.md](scenarios.md) —
+`batch` applies the scenario patch, confirms that the target spec fails, starts one new session
+with this prompt (only the spec changes):
 
 ```text
-Use the playwright-test-healer agent to fix the failing tests in tests/cart.spec.ts
-(project chromium). The app under test runs at http://localhost:3000.
+Use the playwright-test-healer agent to fix the failing tests in tests/cart.spec.ts (project chromium). The app under test runs at http://localhost:3000.
 ```
 
-Let it finish without answering questions or giving hints. Then exit Claude Code and record:
+and then records the run: the diff of the test code, an independent re-run of the target specs,
+heuristic signals and facts from the session transcript (`run-N.json`, `session`). The test code
+is restored after every run. It starts the app itself unless one is already running on port 3000.
 
-```powershell
-node experiments/healer/lab.mts record B1-badge-count-off-by-one 1
-```
-
-`record` saves the diff, the result of re-running the specs and some signals, then restores the
-test code, so the next run starts clean. Use a **new** Claude Code session for every run.
-
-**Order:** all 10 scenarios × 3 runs = 30 sessions. Run scenario by scenario (run 1, 2, 3), in the
-order of [scenarios.md](scenarios.md). Finally:
+If a session cannot say anything about the healer (MCP server not connected, no result, usage
+limit), the run is not recorded and the batch stops; starting it again continues where it
+stopped. When all runs are recorded:
 
 ```bash
 node experiments/healer/lab.mts summary
 ```
+
+### Manual single run
+
+`apply`, `serve`, `check`, `record <scenario> <run>` and `discard` are still available to inspect
+one scenario by hand in an interactive `claude` session (set `BASE_URL=http://localhost:3000`).
+A manual run is not comparable with batch runs unless it uses the same permissions.
 
 ## Classification
 
@@ -85,4 +78,5 @@ Edge rules:
 
 ## Recording the environment
 
-Fill in [`results/environment.md`](results/environment.md) before the first run.
+Fill in [`results/environment.md`](results/environment.md) before the first run. Claude Code
+version and models are also recorded per run in `run-N.json`.

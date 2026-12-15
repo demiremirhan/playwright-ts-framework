@@ -12,3 +12,7 @@ node_modules/
 # Visual baselines are Linux-only (ADR-0004); never commit local Windows/macOS screenshots
 /tests/**/*-snapshots/*-win32.png
 /tests/**/*-snapshots/*-darwin.png
+
+# Healer experiment: machine-specific config and full session transcripts (ADR-0006)
+/experiments/healer/.local/
+/experiments/healer/results/**/*.transcript.jsonl
