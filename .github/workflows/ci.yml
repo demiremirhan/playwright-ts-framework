@@ -90,11 +90,20 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Each shard into its own folder (no merge-multiple): extracting several artifacts into one
+      # folder at the same time failed reproducibly with download-artifact v8.
       - uses: actions/download-artifact@v8
         with:
-          path: all-blob-reports
+          path: downloaded-blob-reports
           pattern: blob-report-*
-          merge-multiple: true
+      - name: Collect blob reports
+        run: |
+          mkdir -p all-blob-reports
+          # Prefix with the artifact name, so equal file names from two shards cannot overwrite each other.
+          for dir in downloaded-blob-reports/*/; do
+            for zip in "$dir"*.zip; do cp "$zip" "all-blob-reports/$(basename "$dir")-$(basename "$zip")"; done
+          done
+          ls -l all-blob-reports
       - run: npx playwright merge-reports --reporter html ./all-blob-reports
       - name: Upload merged HTML report
         uses: actions/upload-artifact@v7
