@@ -1,0 +1,1128 @@
+{
+  "tool": "playwright",
+  "date": "2026-12-15",
+  "runs": 20,
+  "invocationsMs": [110472],
+  "samples": [
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 0,
+      "durationMs": 454,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 1,
+      "durationMs": 444,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 2,
+      "durationMs": 515,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 3,
+      "durationMs": 1025,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 4,
+      "durationMs": 675,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 5,
+      "durationMs": 506,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 6,
+      "durationMs": 592,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 7,
+      "durationMs": 632,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 8,
+      "durationMs": 610,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 9,
+      "durationMs": 1191,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 10,
+      "durationMs": 545,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 11,
+      "durationMs": 565,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 12,
+      "durationMs": 540,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 13,
+      "durationMs": 854,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 14,
+      "durationMs": 531,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 15,
+      "durationMs": 569,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 16,
+      "durationMs": 535,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 17,
+      "durationMs": 588,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 18,
+      "durationMs": 552,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 19,
+      "durationMs": 596,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 0,
+      "durationMs": 490,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 1,
+      "durationMs": 437,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 2,
+      "durationMs": 512,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 3,
+      "durationMs": 750,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 4,
+      "durationMs": 610,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 5,
+      "durationMs": 707,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 6,
+      "durationMs": 637,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 7,
+      "durationMs": 548,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 8,
+      "durationMs": 642,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 9,
+      "durationMs": 608,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 10,
+      "durationMs": 606,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 11,
+      "durationMs": 628,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 12,
+      "durationMs": 709,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 13,
+      "durationMs": 608,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 14,
+      "durationMs": 648,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 15,
+      "durationMs": 642,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 16,
+      "durationMs": 538,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 17,
+      "durationMs": 680,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 18,
+      "durationMs": 552,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 19,
+      "durationMs": 576,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 0,
+      "durationMs": 532,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 1,
+      "durationMs": 567,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 2,
+      "durationMs": 579,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 3,
+      "durationMs": 624,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 4,
+      "durationMs": 656,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 5,
+      "durationMs": 791,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 6,
+      "durationMs": 596,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 7,
+      "durationMs": 723,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 8,
+      "durationMs": 622,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 9,
+      "durationMs": 556,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 10,
+      "durationMs": 780,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 11,
+      "durationMs": 662,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 12,
+      "durationMs": 623,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 13,
+      "durationMs": 686,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 14,
+      "durationMs": 552,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 15,
+      "durationMs": 713,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 16,
+      "durationMs": 594,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 17,
+      "durationMs": 665,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 18,
+      "durationMs": 578,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 19,
+      "durationMs": 682,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 0,
+      "durationMs": 631,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 1,
+      "durationMs": 667,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 2,
+      "durationMs": 670,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 3,
+      "durationMs": 744,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 4,
+      "durationMs": 935,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 5,
+      "durationMs": 796,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 6,
+      "durationMs": 782,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 7,
+      "durationMs": 792,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 8,
+      "durationMs": 964,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 9,
+      "durationMs": 777,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 10,
+      "durationMs": 821,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 11,
+      "durationMs": 898,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 12,
+      "durationMs": 882,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 13,
+      "durationMs": 739,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 14,
+      "durationMs": 838,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 15,
+      "durationMs": 750,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 16,
+      "durationMs": 911,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 17,
+      "durationMs": 736,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 18,
+      "durationMs": 754,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 19,
+      "durationMs": 733,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 0,
+      "durationMs": 631,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 1,
+      "durationMs": 684,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 2,
+      "durationMs": 769,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 3,
+      "durationMs": 815,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 4,
+      "durationMs": 838,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 5,
+      "durationMs": 749,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 6,
+      "durationMs": 752,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 7,
+      "durationMs": 789,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 8,
+      "durationMs": 802,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 9,
+      "durationMs": 929,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 10,
+      "durationMs": 825,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 11,
+      "durationMs": 854,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 12,
+      "durationMs": 841,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 13,
+      "durationMs": 861,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 14,
+      "durationMs": 812,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 15,
+      "durationMs": 863,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 16,
+      "durationMs": 1053,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 17,
+      "durationMs": 761,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 18,
+      "durationMs": 726,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 19,
+      "durationMs": 889,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 0,
+      "durationMs": 319,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 1,
+      "durationMs": 368,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 2,
+      "durationMs": 359,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 3,
+      "durationMs": 440,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 4,
+      "durationMs": 411,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 5,
+      "durationMs": 380,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 6,
+      "durationMs": 428,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 7,
+      "durationMs": 429,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 8,
+      "durationMs": 482,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 9,
+      "durationMs": 552,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 10,
+      "durationMs": 453,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 11,
+      "durationMs": 511,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 12,
+      "durationMs": 529,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 13,
+      "durationMs": 520,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 14,
+      "durationMs": 544,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 15,
+      "durationMs": 417,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 16,
+      "durationMs": 423,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 17,
+      "durationMs": 453,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 18,
+      "durationMs": 444,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 19,
+      "durationMs": 518,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 0,
+      "durationMs": 300,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 1,
+      "durationMs": 303,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 2,
+      "durationMs": 316,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 3,
+      "durationMs": 430,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 4,
+      "durationMs": 418,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 5,
+      "durationMs": 425,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 6,
+      "durationMs": 391,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 7,
+      "durationMs": 426,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 8,
+      "durationMs": 392,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 9,
+      "durationMs": 370,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 10,
+      "durationMs": 347,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 11,
+      "durationMs": 406,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 12,
+      "durationMs": 334,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 13,
+      "durationMs": 381,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 14,
+      "durationMs": 393,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 15,
+      "durationMs": 582,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 16,
+      "durationMs": 460,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 17,
+      "durationMs": 378,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 18,
+      "durationMs": 342,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 19,
+      "durationMs": 384,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 0,
+      "durationMs": 279,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 1,
+      "durationMs": 396,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 2,
+      "durationMs": 502,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 3,
+      "durationMs": 425,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 4,
+      "durationMs": 355,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 5,
+      "durationMs": 571,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 6,
+      "durationMs": 393,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 7,
+      "durationMs": 366,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 8,
+      "durationMs": 374,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 9,
+      "durationMs": 348,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 10,
+      "durationMs": 347,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 11,
+      "durationMs": 426,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 12,
+      "durationMs": 573,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 13,
+      "durationMs": 413,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 14,
+      "durationMs": 565,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 15,
+      "durationMs": 378,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 16,
+      "durationMs": 367,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 17,
+      "durationMs": 379,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 18,
+      "durationMs": 346,
+      "passed": true,
+      "retries": 0
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 19,
+      "durationMs": 411,
+      "passed": true,
+      "retries": 0
+    }
+  ]
+}

@@ -14,7 +14,9 @@ experiment on whether Playwright's AI **healer** fixes broken tests or hides rea
 - **1:1 parity** with the Selenium suite — 8 UI scenarios, 3 accessibility checks, 7 API cases —
   mapped test by test in [`docs/selenium-playwright-mapping.md`](docs/selenium-playwright-mapping.md).
 - **31 % less code** for the same UI scenarios (409 → 284 lines), mostly because waiting code and
-  driver lifecycle disappear: [`docs/selenium-vs-playwright.md`](docs/selenium-vs-playwright.md).
+  driver lifecycle disappear; about **2× faster** in one paired measurement session with 0 failures
+  in 320 runs, with the limits of that number stated:
+  [`docs/selenium-vs-playwright.md`](docs/selenium-vs-playwright.md).
 - **CI that fails when tests fail:** type check, lint and format gate; tests sharded across two
   runners; Firefox and WebKit in a separate job; merged HTML report with traces on GitHub Pages.
 - **Beyond parity:** network failure and delay simulation, visual regression with Linux-only
@@ -104,14 +106,14 @@ A pre-commit hook (husky + lint-staged) runs ESLint, Prettier and `tsc` on every
 
 ## Status
 
-| Phase                           | State                                                           |
-| ------------------------------- | --------------------------------------------------------------- |
-| 0 Tooling                       | Done                                                            |
-| 1 UI parity                     | Done                                                            |
-| 2 API + CI                      | Done                                                            |
-| 3 Mocking, visual, flaky policy | Done                                                            |
-| 4 Selenium comparison           | Code size and setup measured; run time and failure rate pending |
-| 5 Healer experiment             | Harness and scenarios ready; runs pending                       |
+| Phase                           | State                                                                      |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| 0 Tooling                       | Done                                                                       |
+| 1 UI parity                     | Done                                                                       |
+| 2 API + CI                      | Done                                                                       |
+| 3 Mocking, visual, flaky policy | Done                                                                       |
+| 4 Selenium comparison           | Done — 31 % less code, ≈ 2× faster in one paired session, 0 / 320 failures |
+| 5 Healer experiment             | Harness and scenarios ready; runs pending                                  |
 
 ## License
 

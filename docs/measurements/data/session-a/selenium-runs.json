@@ -1,0 +1,971 @@
+{
+  "tool": "selenium",
+  "date": "2026-12-15",
+  "runs": 20,
+  "invocationsMs": [
+    26575, 25859, 20500, 27691, 25152, 25489, 25005, 26903, 25869, 22073, 25900, 25494, 25535,
+    25906, 25749, 25729, 25755, 23916, 24738, 24245
+  ],
+  "samples": [
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 0,
+      "durationMs": 4356,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 0,
+      "durationMs": 1088,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 0,
+      "durationMs": 1306,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 0,
+      "durationMs": 1844,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 0,
+      "durationMs": 1638,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 0,
+      "durationMs": 921,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 0,
+      "durationMs": 906,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 0,
+      "durationMs": 941,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 1,
+      "durationMs": 3514,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 1,
+      "durationMs": 997,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 1,
+      "durationMs": 1326,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 1,
+      "durationMs": 1860,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 1,
+      "durationMs": 1758,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 1,
+      "durationMs": 1096,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 1,
+      "durationMs": 1131,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 1,
+      "durationMs": 1231,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 2,
+      "durationMs": 2840,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 2,
+      "durationMs": 964,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 2,
+      "durationMs": 1225,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 2,
+      "durationMs": 2056,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 2,
+      "durationMs": 2530,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 2,
+      "durationMs": 1257,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 2,
+      "durationMs": 1330,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 2,
+      "durationMs": 1180,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 3,
+      "durationMs": 4016,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 3,
+      "durationMs": 1232,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 3,
+      "durationMs": 1401,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 3,
+      "durationMs": 2051,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 3,
+      "durationMs": 1855,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 3,
+      "durationMs": 1021,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 3,
+      "durationMs": 969,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 3,
+      "durationMs": 944,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 4,
+      "durationMs": 3364,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 4,
+      "durationMs": 1047,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 4,
+      "durationMs": 1301,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 4,
+      "durationMs": 1884,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 4,
+      "durationMs": 1889,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 4,
+      "durationMs": 922,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 4,
+      "durationMs": 913,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 4,
+      "durationMs": 958,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 5,
+      "durationMs": 3435,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 5,
+      "durationMs": 1056,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 5,
+      "durationMs": 1285,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 5,
+      "durationMs": 1824,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 5,
+      "durationMs": 1926,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 5,
+      "durationMs": 948,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 5,
+      "durationMs": 1004,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 5,
+      "durationMs": 922,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 6,
+      "durationMs": 3426,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 6,
+      "durationMs": 1010,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 6,
+      "durationMs": 1333,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 6,
+      "durationMs": 1871,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 6,
+      "durationMs": 1834,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 6,
+      "durationMs": 963,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 6,
+      "durationMs": 914,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 6,
+      "durationMs": 924,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 7,
+      "durationMs": 4631,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 7,
+      "durationMs": 1077,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 7,
+      "durationMs": 1273,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 7,
+      "durationMs": 1988,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 7,
+      "durationMs": 1743,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 7,
+      "durationMs": 923,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 7,
+      "durationMs": 964,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 7,
+      "durationMs": 1122,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 8,
+      "durationMs": 3853,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 8,
+      "durationMs": 1287,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 8,
+      "durationMs": 1424,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 8,
+      "durationMs": 2065,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 8,
+      "durationMs": 2208,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 8,
+      "durationMs": 987,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 8,
+      "durationMs": 1256,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 8,
+      "durationMs": 1024,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 9,
+      "durationMs": 3354,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 9,
+      "durationMs": 1281,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 9,
+      "durationMs": 1496,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 9,
+      "durationMs": 1937,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 9,
+      "durationMs": 2345,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 9,
+      "durationMs": 1055,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 9,
+      "durationMs": 1020,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 9,
+      "durationMs": 976,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 10,
+      "durationMs": 3455,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 10,
+      "durationMs": 1053,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 10,
+      "durationMs": 1424,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 10,
+      "durationMs": 2020,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 10,
+      "durationMs": 1807,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 10,
+      "durationMs": 929,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 10,
+      "durationMs": 1014,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 10,
+      "durationMs": 955,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 11,
+      "durationMs": 3454,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 11,
+      "durationMs": 1099,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 11,
+      "durationMs": 1308,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 11,
+      "durationMs": 1847,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 11,
+      "durationMs": 1810,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 11,
+      "durationMs": 903,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 11,
+      "durationMs": 889,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 11,
+      "durationMs": 914,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 12,
+      "durationMs": 3666,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 12,
+      "durationMs": 1081,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 12,
+      "durationMs": 1473,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 12,
+      "durationMs": 1804,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 12,
+      "durationMs": 1793,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 12,
+      "durationMs": 977,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 12,
+      "durationMs": 893,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 12,
+      "durationMs": 1004,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 13,
+      "durationMs": 3800,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 13,
+      "durationMs": 1047,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 13,
+      "durationMs": 1349,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 13,
+      "durationMs": 1873,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 13,
+      "durationMs": 1691,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 13,
+      "durationMs": 890,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 13,
+      "durationMs": 886,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 13,
+      "durationMs": 980,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 14,
+      "durationMs": 3523,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 14,
+      "durationMs": 1085,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 14,
+      "durationMs": 1293,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 14,
+      "durationMs": 1876,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 14,
+      "durationMs": 1773,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 14,
+      "durationMs": 1050,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 14,
+      "durationMs": 917,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 14,
+      "durationMs": 1022,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 15,
+      "durationMs": 3365,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 15,
+      "durationMs": 1037,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 15,
+      "durationMs": 1354,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 15,
+      "durationMs": 1900,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 15,
+      "durationMs": 1733,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 15,
+      "durationMs": 953,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 15,
+      "durationMs": 979,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 15,
+      "durationMs": 954,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 16,
+      "durationMs": 3788,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 16,
+      "durationMs": 1040,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 16,
+      "durationMs": 1291,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 16,
+      "durationMs": 1729,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 16,
+      "durationMs": 1792,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 16,
+      "durationMs": 921,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 16,
+      "durationMs": 929,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 16,
+      "durationMs": 919,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 17,
+      "durationMs": 3046,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 17,
+      "durationMs": 1057,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 17,
+      "durationMs": 1296,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 17,
+      "durationMs": 1982,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 17,
+      "durationMs": 1695,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 17,
+      "durationMs": 810,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 17,
+      "durationMs": 842,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 17,
+      "durationMs": 888,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 18,
+      "durationMs": 3292,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 18,
+      "durationMs": 1038,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 18,
+      "durationMs": 1239,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 18,
+      "durationMs": 1743,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 18,
+      "durationMs": 1651,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 18,
+      "durationMs": 807,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 18,
+      "durationMs": 861,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 18,
+      "durationMs": 996,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addMultipleItemsAndVerifyCart",
+      "run": 19,
+      "durationMs": 3489,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.addSingleItemToCart",
+      "run": 19,
+      "durationMs": 997,
+      "passed": true
+    },
+    {
+      "scenario": "CartTests.removeItemFromCart",
+      "run": 19,
+      "durationMs": 1234,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeMultiItemCheckout",
+      "run": 19,
+      "durationMs": 1675,
+      "passed": true
+    },
+    {
+      "scenario": "CheckoutTests.completeSingleItemCheckout",
+      "run": 19,
+      "durationMs": 1683,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.invalidCredentialsShowError",
+      "run": 19,
+      "durationMs": 863,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.lockedOutUserSeesError",
+      "run": 19,
+      "durationMs": 851,
+      "passed": true
+    },
+    {
+      "scenario": "LoginTests.standardUserCanLogin",
+      "run": 19,
+      "durationMs": 806,
+      "passed": true
+    }
+  ]
+}
