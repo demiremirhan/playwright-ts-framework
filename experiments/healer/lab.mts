@@ -325,6 +325,8 @@ async function runHealer(id: string, runNo: number): Promise<Session> {
 
 /** Reason why a session says nothing about the healer (setup or quota problem), if any. */
 function invalidReason(s: Session): string | undefined {
+  if (!s.claudeCodeVersion)
+    return `claude did not start (exit ${s.exitCode}). Is Claude Code installed?`;
   if (s.mcpStatus !== 'connected') return `MCP server playwright-test is "${s.mcpStatus}".`;
   if (s.timedOut) return undefined;
   if (s.isError === null) return `claude exited with ${s.exitCode} without a result.`;
